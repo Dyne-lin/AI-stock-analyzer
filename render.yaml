@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ai-stock-analyzer
+    env: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: ALPHA_VANTAGE_API_KEY
+        fromSecret: alpha-vantage-api-key
+      - key: ZHIPU_API_KEY
+        fromSecret: zhipu-api-key
+      - key: SUPABASE_URL
+        fromSecret: supabase-url
+      - key: SUPABASE_API_KEY
+        fromSecret: supabase-api-key

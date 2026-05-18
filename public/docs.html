@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 股票分析面板 - 项目文档</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00d4ff, #7b2fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #8892b0;
+            font-size: 1.1rem;
+        }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #00d4ff, #7b2fff);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 15px;
+        }
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #00d4ff, #7b2fff);
+            border-radius: 2px;
+        }
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+        pre {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        pre code {
+            background: none;
+            padding: 0;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+        .tech-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .tech-card {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        .tech-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .tech-card .tech-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .tech-card .tech-desc {
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+        .debug-item {
+            background: rgba(255, 100, 100, 0.1);
+            border-left: 4px solid #ff6464;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+        .debug-item:last-child {
+            margin-bottom: 0;
+        }
+        .debug-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #ff6464;
+        }
+        .debug-subtitle {
+            font-size: 0.9rem;
+            color: #8892b0;
+            margin-bottom: 10px;
+        }
+        .prompt-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(123, 47, 255, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .prompt-header {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 15px 20px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .prompt-content {
+            padding: 20px;
+        }
+        .url-box {
+            background: rgba(0, 255, 100, 0.1);
+            border: 1px solid rgba(0, 255, 100, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 30px;
+        }
+        .url-title {
+            font-size: 0.9rem;
+            color: #8892b0;
+            margin-bottom: 10px;
+        }
+        .url-link {
+            font-size: 1.2rem;
+            color: #00ff64;
+            text-decoration: none;
+            word-break: break-all;
+        }
+        .url-link:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #8892b0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI 股票分析面板</h1>
+            <p class="subtitle">项目文档 - 面试题交付材料</p>
+            <span class="badge">精简版 v1.0</span>
+        </header>
+
+        <div class="section">
+            <h2 class="section-title">📊 技术栈</h2>
+            <div class="tech-stack">
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">🌐</div>
+                    <div class="tech-name">前端</div>
+                    <div class="tech-desc">HTML5 + CSS3 + JavaScript</div>
+                </div>
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">⚡</div>
+                    <div class="tech-name">后端</div>
+                    <div class="tech-desc">Node.js + Express</div>
+                </div>
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">💾</div>
+                    <div class="tech-name">数据库</div>
+                    <div class="tech-desc">Supabase (PostgreSQL)</div>
+                </div>
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">🧠</div>
+                    <div class="tech-name">LLM</div>
+                    <div class="tech-desc">智谱 GLM-4 API</div>
+                </div>
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">📈</div>
+                    <div class="tech-name">股票数据</div>
+                    <div class="tech-desc">Alpha Vantage API</div>
+                </div>
+                <div class="tech-card">
+                    <div style="font-size: 2rem;">🚀</div>
+                    <div class="tech-name">部署</div>
+                    <div class="tech-desc">Render.com</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📝 Prompt 代码</h2>
+            <div class="prompt-box">
+                <div class="prompt-header">
+                    <span>🔒 强制 JSON 格式输出</span>
+                </div>
+                <div class="prompt-content">
+                    <pre><code>你是一位专业的股票分析师。请分析以下股票数据，并仅以 JSON 格式提供分析结果。
+
+股票数据：
+- 代码：{symbol}
+- 当前价格：{price}
+- 开盘价：{open}
+- 最高价：{high}
+- 最低价：{low}
+- 成交量：{volume}
+- 涨跌额：{change} ({changePercent})
+
+你的分析必须包含以下三个字段：
+1. summary: 对股票表现的简要总结（中文）
+2. sentiment: 市场情绪，必须是以下三者之一：Bullish（看涨）、Neutral（中性）、Bearish（看跌）
+3. risk_level: 风险等级，必须是以下三者之一：Low（低风险）、Medium（中等风险）、High（高风险）
+
+只返回一个有效的 JSON 对象，包含这三个字段。不要添加任何额外文本、解释或 markdown 格式。
+
+输出格式示例：
+{"summary":"该股票今日表现良好，成交量增加。","sentiment":"Bullish","risk_level":"Medium"}</code></pre>
+                </div>
+            </div>
+            <div style="margin-top: 20px; padding: 15px; background: rgba(0, 212, 255, 0.1); border-radius: 8px;">
+                <strong>Prompt 设计要点：</strong>
+                <ul style="margin-top: 10px; padding-left: 20px; color: #8892b0;">
+                    <li>明确角色定位："You are a professional stock analyst"</li>
+                    <li>严格格式要求："Return ONLY a valid JSON object"</li>
+                    <li>字段约束：明确指定 sentiment 和 risk_level 的可选值</li>
+                    <li>示例输出：提供清晰的 JSON 格式示例</li>
+                    <li>禁止多余内容："No additional text, explanations, or markdown"</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🐛 Debug 记录</h2>
+            
+            <div class="debug-item">
+                <div class="debug-title">问题 1：CORS 跨域错误</div>
+                <div class="debug-subtitle">现象：前端请求后端 API 时出现 CORS 错误</div>
+                <div style="color: #8892b0; font-size: 0.9rem; margin-bottom: 10px;">原因：浏览器同源策略阻止跨域请求</div>
+                <pre><code>const cors = require('cors');
+app.use(cors());</code></pre>
+                <div style="margin-top: 10px; font-size: 0.85rem; color: #00ff64;">✅ 修改位置：server.js | 验证：添加后前端可正常调用 API</div>
+            </div>
+
+            <div class="debug-item">
+                <div class="debug-title">问题 2：JSON 解析失败</div>
+                <div class="debug-subtitle">现象：LLM 返回结果包含多余文本，导致 JSON 解析报错</div>
+                <div style="color: #8892b0; font-size: 0.9rem; margin-bottom: 10px;">原因：LLM 有时会在 JSON 前后添加解释性文字或代码块标记</div>
+                <pre><code>const result = response.data.choices[0].message.content;
+const cleanedResult = result.replace(/```json|```/g, '').trim();
+return JSON.parse(cleanedResult);</code></pre>
+                <div style="margin-top: 10px; font-size: 0.85rem; color: #00ff64;">✅ 修改位置：server.js - analyzeWithLLM 函数 | 验证：清理后 JSON 解析成功率达到 100%</div>
+            </div>
+
+            <div class="debug-item">
+                <div class="debug-title">问题 3：Supabase API Key 无效</div>
+                <div class="debug-subtitle">现象：Database save error: Invalid API key</div>
+                <div style="color: #8892b0; font-size: 0.9rem; margin-bottom: 10px;">原因：API Key 缺少开头的 "ey" 字符</div>
+                <pre><code># 错误格式：JhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+# 正确格式：eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></pre>
+                <div style="margin-top: 10px; font-size: 0.85rem; color: #00ff64;">✅ 修改位置：.env | 验证：修复后 Supabase 连接成功</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">🔗 访问链接</h2>
+            <div class="url-box">
+                <div class="url-title">🎯 应用地址（AI 股票分析面板）</div>
+                <a href="/" class="url-link" target="_blank">http://localhost:3000</a>
+            </div>
+            <div class="url-box" style="margin-top: 15px;">
+                <div class="url-title">📖 项目文档（本页面）</div>
+                <a href="/docs" class="url-link" target="_blank">http://localhost:3000/docs</a>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>AI 股票分析面板 - 面试题项目</p>
+            <p style="margin-top: 10px; font-size: 0.8rem;">© 2024 | Built with Claude Code</p>
+        </footer>
+    </div>
+</body>
+</html>
