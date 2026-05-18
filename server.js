@@ -27,6 +27,9 @@ const ZHIPU_API_URL = 'https://open.bigmodel.cn/api/paas/v4/chat/completions';
 // Helper function to get stock data
 async function getStockData(symbol) {
   try {
+    console.log('Fetching stock data for:', symbol);
+    console.log('API Key configured:', process.env.ALPHA_VANTAGE_API_KEY ? 'Yes' : 'No');
+    
     const response = await axios.get(ALPHA_VANTAGE_BASE_URL, {
       params: {
         function: 'GLOBAL_QUOTE',
@@ -34,20 +37,26 @@ async function getStockData(symbol) {
         apikey: process.env.ALPHA_VANTAGE_API_KEY
       }
     });
+
+    console.log('API Response:', JSON.stringify(response.data));
     
     const data = response.data;
-    if (data['Global Quote'] && data['Global Quote']['01. symbol']) {
-      return {
-        symbol: data['Global Quote']['01. symbol'],
-        price: data['Global Quote']['05. price'],
-        open: data['Global Quote']['02. open'],
-        high: data['Global Quote']['03. high'],
-        low: data['Global Quote']['04. low'],
-        volume: data['Global Quote']['06. volume'],
-        change: data['Global Quote']['09. change'],
-        changePercent: data['Global Quote']['10. change percent'],
-        latestTradingDay: data['Global Quote']['07. latest trading day']
-      };
+    if (!data['Global Quote'] || !data['Global Quote']['01. symbol']) {
+      console.error('Invalid API response:', data);
+      throw new Error('Invalid response from Alpha Vantage API. Note: Free tier limited to 5 calls/day');
+    }
+    
+    return {
+      symbol: data['Global Quote']['01. symbol'],
+      price: data['Global Quote']['05. price'],
+      open: data['Global Quote']['02. open'],
+      high: data['Global Quote']['03. high'],
+      low: data['Global Quote']['04. low'],
+      volume: data['Global Quote']['06. volume'],
+      change: data['Global Quote']['09. change'],
+      changePercent: data['Global Quote']['10. change percent'],
+      latestTradingDay: data['Global Quote']['07. latest trading day']        
+    };
     } else {
       throw new Error('Failed to get stock data');
     }
